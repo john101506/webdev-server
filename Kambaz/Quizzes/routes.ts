@@ -6,8 +6,14 @@ export default function QuizRoutes(app) {
     res.json(quizzes);
   };
   const createQuizForCourse = async (req, res) => {
+    const existing = await dao.findQuizzesForCourse(req.params.courseId);
+    const highest = existing.reduce((max, quiz) => {
+      const match = /^Q(\d+)$/.exec(quiz.title || "");
+      return match ? Math.max(max, Number(match[1])) : max;
+    }, 0);
     const created = await dao.createQuiz({
       ...req.body,
+      title: `Q${highest + 1}`,
       course: req.params.courseId,
     });
     res.json(created);
