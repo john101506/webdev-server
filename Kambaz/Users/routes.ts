@@ -42,7 +42,7 @@ export default function UserRoutes(app) {
       req.session["currentUser"] = {
         ...currentUser, ...userUpdates };
     }
-    res.json(currentUser);
+    res.json(req.session["currentUser"]);
   };
   const findAllUsers = async (req, res) => {
     const { role, name } = req.query;
